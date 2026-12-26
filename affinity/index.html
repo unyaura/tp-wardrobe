@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123e39">
+<title>전질 호감도 계산기</title>
+<style>
+:root{--ink:#173e38;--muted:#536c65;--teal:#17665a;--edge:#cddbd3;--wash:#eef5f0;--accent:#bfe2bc;--paper:#fff;--warn:#994124;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+.wrap{width:min(1040px,calc(100% - 48px));margin:auto}.mast{background:#123e39;color:#fff}.mast .wrap{padding:32px 0 28px}.mastline,.secHead,.filter,.inline,.statline,.subnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.6rem);letter-spacing:-.06em;font-weight:750}.persist{font-size:.84rem;color:#d8eee6}.persist.problem{color:#ffcc9f}
+.overview{display:grid;grid-template-columns:1.08fr 1fr 1fr;gap:12px;margin:24px 0 13px}.metric{background:white;border:1px solid var(--edge);border-radius:15px;padding:16px 19px}.metric.primary{background:#d9edda;border-color:#b0d5b5}
+.metric span,.small,.detailnote,summary,.unit{font-size:.88rem}.metric span,.detailnote,.small,.unit{color:var(--muted)}.metric output{display:block;font-size:clamp(1.45rem,3.2vw,2.15rem);font-weight:730;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:3px;margin:18px 0 16px;padding:4px;border-bottom:1px solid var(--edge)}button,input{font:inherit;color:inherit}.tab,.filterbtn,.goalbtn,.modebtn{cursor:pointer}.tab{padding:10px 17px;border:0;border-radius:8px;background:transparent;font-weight:680;color:var(--muted)}.tab[aria-pressed=true]{background:var(--ink);color:#fff}.panel{background:var(--paper);border:1px solid var(--edge);border-radius:16px;margin:12px 0 18px;padding:23px}
+h2{font-size:1.24rem;letter-spacing:-.035em}h3{font-size:1rem}.detailnote{margin:5px 0 12px;line-height:1.6}
+input[type=number],input[type=search]{min-width:0;max-width:100%;border:1px solid #aabfb3;background:#fcfefb;border-radius:7px;padding:7px 9px;line-height:1.4}
+input[type=number]{width:100%;font-variant-numeric:tabular-nums;text-align:right;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}input::placeholder{color:#718277}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #609c93;outline-offset:2px}input:invalid{border-color:#ba4c36}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.fields label,.goalFields label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:610}
+.check{display:flex;align-items:center;gap:7px;font-size:.92rem}.check input{width:17px;height:17px;accent-color:var(--teal)}.option{align-self:end;padding:6px 0}
+details>summary{cursor:pointer;font-weight:650;color:var(--teal);padding:7px 0}.calcDetails{border-top:1px solid var(--edge);margin-top:14px;padding-top:6px}.stats{display:flex;flex-wrap:wrap;gap:5px 22px;font-size:.91rem;margin:7px 0}.stats output{font-weight:700}.boxRows{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.boxRows label{display:flex;gap:6px;align-items:center;font-size:.9rem}.boxRows input{width:72px}
+.filter{margin:12px 0}.filter input[type=search]{width:min(280px,100%)}.small{font-variant-numeric:tabular-nums}
+.tableHead,.personMain{display:grid;grid-template-columns:minmax(150px,2fr) minmax(80px,1fr) minmax(80px,1fr) minmax(65px,.75fr) 66px;gap:14px;align-items:center}
+.tableHead,.invHead{padding:9px 8px;border-radius:5px;background:var(--wash);color:var(--muted);font-size:.86rem}.person,.invRow{border-bottom:1px solid #e0e7df}.person{padding:9px 8px}.personMain b,.item b{font-size:1rem}.item small,.personMain small{display:block;color:var(--muted);font-size:.8rem}
+.personMain label,.invRow label{min-width:0}.mobLabel{display:none}.qty{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}.qty.zero{color:#65796f;font-weight:500}
+.goalbtn{background:transparent;color:var(--teal);padding:4px;border:0;border-bottom:1px solid #ccddd1;border-radius:0;font-size:.85rem}.goalFields{padding:10px 12px;background:#f1f6f1;border-radius:8px;margin-top:8px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}.goalFields label{max-width:135px}.goalFields output{font-size:.85rem;color:var(--muted)}
+.invHead,.invRow{display:grid;grid-template-columns:minmax(130px,2.2fr) 1fr 1fr 1fr;gap:12px;align-items:center}.invRow{padding:10px 8px}.right{text-align:right}.seg{display:flex;gap:5px;flex-wrap:wrap}.modebtn{background:#fff;border:1px solid var(--edge);border-radius:8px;padding:6px 12px;font-size:.9rem}.modebtn[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.hint{margin-top:8px;font-size:.82rem;color:var(--muted)}.foot{padding:3px 0 30px;font-size:.87rem;color:var(--muted)}.warn{color:var(--warn);font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:650px){.wrap{width:calc(100% - 24px)}.mast .wrap{padding:23px 0 20px}.mastline{gap:4px}.persist{font-size:.76rem}.overview{gap:6px;margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:10px 8px;border-radius:10px}.metric span{font-size:.76rem}.metric output{font-size:1.24rem;overflow-wrap:anywhere}.panel{padding:14px 11px;border-radius:12px}.tabs{padding:3px 0;gap:3px;margin-top:13px}.tab{flex:1;padding:9px 3px;font-size:.94rem}.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{grid-column:1/-1}.tableHead{display:none}.person{padding:12px 0}.personMain{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr);gap:5px 9px}.personMain>.item{grid-column:1/3;grid-row:1}.personMain>.goalbtn{grid-column:3;grid-row:1;justify-self:end}.personMain>.qty{align-self:end;padding-bottom:7px}.mobLabel{display:block;font-size:.75rem;color:var(--muted);line-height:1.5}.personMain small{display:inline;margin-left:7px}.invHead,.invRow{grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(0,.85fr) minmax(0,.72fr);gap:5px}.invRow,.invHead{padding-left:2px;padding-right:2px}.invHead{font-size:.75rem}.invRow .item small{font-size:.73rem}.filter{gap:6px}.filter input[type=search]{width:54%}.boxRows{gap:8px}.boxRows input{width:58px}.goalFields{padding:8px}.goalFields label{width:calc(50% - 8px)}input[type=number]{padding:6px}.check{font-size:.86rem}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap mastline"><h1>전질 호감도 계산기</h1><span id="saveState" class="persist" role="status">이 브라우저에 자동 저장</span></div></header>
+<main class="wrap">
+<section aria-label="계산 요약" class="overview">
+<div class="metric primary"><span id="modeTitle">마주침 · 체력 5</span><output id="encTotal">0회</output></div>
+<div class="metric"><span>소모 체력</span><output id="energy">0</output></div>
+<div class="metric"><span>만들 선물</span><output id="makeTotal">0개</output></div>
+</section>
+<nav class="tabs" aria-label="계산 단계"><button class="tab" data-tab="people" aria-pressed="true">동료 계획</button><button class="tab" data-tab="gifts" aria-pressed="false">선물 제작</button><button class="tab" data-tab="mats" aria-pressed="false">재료·마주침</button></nav>
+<section id="people">
+<div class="panel"><h2>내 계정 설정</h2><p class="detailnote">교류는 전질 점수에만 반영돼요. 기본 선물 횟수는 계획에 넣은 동료마다 적용돼요.</p>
+<div class="fields"><label>1일 교류 횟수<input type="number" min="0" step="1" inputmode="numeric" data-key="daily.touch" placeholder="0"></label><label>1일 기본 선물 횟수<input type="number" min="0" step="1" inputmode="numeric" data-key="daily.gift" placeholder="0"></label><label class="check option" style="flex-direction:row;align-items:center"><input type="checkbox" data-key="day.include">종합날 기본 선물 포함</label></div>
+<p class="hint">현재 횟수에 종합날 기본분이 이미 들어 있다면 포함을 해제하세요.</p>
+<details class="calcDetails" id="boxDetails"><summary>호감상자 보유량 · <output id="boxStatus">사용 예정 0회</output></summary><div class="boxRows" id="boxRows"></div><p class="hint" id="boxInfo"></p></details>
+<details class="calcDetails"><summary>예상 전질 점수 · <output id="score">0점</output></summary><div class="stats" id="scores"></div><p class="hint" id="scoreRule"></p></details>
+</div>
+<div class="panel"><div class="secHead"><h2>동료별 선물 계획</h2><span class="small" id="activeCount"></span></div>
+<p class="detailnote">이번에 선물할 동료만 입력하세요. 전부 비우면 제외, 현재 횟수에 0을 적으면 종합날 기본분만 사용해요. 목표 호감도는 ‘레벨업’에서 입력할 수 있어요.</p>
+<div class="filter"><input type="search" id="query" placeholder="동료 이름 검색" aria-label="동료 이름 검색"><label class="check"><input type="checkbox" id="onlyActive">계획한 동료만</label></div>
+<div class="tableHead" aria-hidden="true"><span>동료 / 선물</span><span>현재 선물 횟수</span><span>상자 추가 횟수</span><span class="right">최종 선물</span><span></span></div>
+<div id="roster"></div><p id="empty" class="detailnote" hidden>조건에 맞는 동료가 없어요.</p></div></section>
+<section id="gifts" hidden><div class="panel"><div class="secHead"><h2>선물 제작</h2><label class="check"><input type="checkbox" id="onlyMake">제작할 선물만</label></div><p class="detailnote">게임에 있는 완성 선물 보유량을 입력하세요. 같은 선물을 받는 동료는 합쳐서 계산해요.</p><div class="invHead"><span>선물 / 재료</span><span class="right">필요</span><span class="right">보유</span><span class="right">만들 수량</span></div><div id="giftRows"></div><p class="detailnote" id="giftEmpty" hidden>현재 제작할 선물이 없어요.</p><p class="hint" id="craftCost"></p></div></section>
+<section id="mats" hidden><div class="panel"><h2>마주침 방식</h2><p class="detailnote">방식을 선택하면 상단의 총횟수와 소모 체력, 아래 재료별 횟수가 함께 바뀌어요.</p><div class="seg" id="modes"></div><div class="stats" id="methodStats"></div><details class="calcDetails"><summary>마주침 1회당 재료 획득량 설정</summary><div class="boxRows" id="yields"></div></details></div>
+<div class="panel"><h2>재료 보유량</h2><p class="detailnote">만들 선물의 재료에서 보유량을 빼고, 부족한 재료별로 마주침 횟수를 올림해 합산해요.</p><div class="invHead"><span>재료 / 제작 소요</span><span class="right">부족</span><span class="right">보유</span><span class="right">마주침</span></div><div id="matRows"></div></div></section>
+<p class="foot">입력값은 이 브라우저에 저장돼요. 다음에도 같은 브라우저로 열어주세요.</p>
+</main>
+<script type="application/json" id="catalog">{"people":[{"name":"로저","gift":"십자가"},{"name":"아폴론","gift":"연인의 초콜릿"},{"name":"데이비스","gift":"은제 향로"},{"name":"야스민","gift":"백단목 염주"},{"name":"애런","gift":"페이스 세럼"},{"name":"유타","gift":"생명의 샘"},{"name":"와피","gift":"생명의 샘"},{"name":"에스테반","gift":"백단목 염주"},{"name":"사자인간","gift":"숙성된 위스키"},{"name":"에밀리오","gift":"자개 상자"},{"name":"테이트","gift":"돈나무"},{"name":"프리실라","gift":"생명의 샘"},{"name":"줄리어스","gift":"모듬과일"},{"name":"라이트","gift":"여름의 초상"},{"name":"코틀랜드","gift":"금박 전지공예"},{"name":"알랭","gift":"은제 향로"},{"name":"펠릭스","gift":"오색 빛깔 유리잔"},{"name":"곽소","gift":"은제 안장"},{"name":"예이츠","gift":"은제 향로"},{"name":"사승","gift":"자개 상자"},{"name":"가브리엘","gift":"마녀의 빗자루"},{"name":"셀린","gift":"마녀의 빗자루"},{"name":"이하준","gift":"백옥 단지"},{"name":"앤슨","gift":"뿌연 거울"},{"name":"다카하시","gift":"백옥 단지"},{"name":"소청","gift":"모듬과일"},{"name":"유령","gift":"십자가"},{"name":"라일라","gift":"숙성된 위스키"},{"name":"리샤르트","gift":"돈나무"},{"name":"최현우","gift":"백옥 단지"},{"name":"핀","gift":"부활의 묘약"},{"name":"대미안","gift":"은제 안장"},{"name":"제임스","gift":"다빈치의 크립텍스"},{"name":"클라라","gift":"마법 융단"},{"name":"고인","gift":"요리책"},{"name":"베인","gift":"뿌연 거울"},{"name":"로리","gift":"드림캐쳐"},{"name":"쿠로코","gift":"숙성된 위스키"},{"name":"Z","gift":"백단목 염주"},{"name":"엘비스","gift":"은제 안장"},{"name":"윈프레드","gift":"뿌연 거울"},{"name":"라파예트","gift":"마법 융단"},{"name":"데옹","gift":"뿌연 거울"},{"name":"페르센","gift":"십자가"},{"name":"루이","gift":"백옥 단지"},{"name":"블레이즈델","gift":"숙성된 위스키"},{"name":"카히르","gift":"오색 빛깔 유리잔"},{"name":"샤푸르","gift":"부활의 묘약"},{"name":"신밧드","gift":"돈나무"},{"name":"셰헤라자드","gift":"모스크바 스노글로브"},{"name":"비토리오","gift":"다이아 코담배 케이스"},{"name":"샬롯","gift":"백단목 염주"},{"name":"다이앤","gift":"솔로몬의 열쇠"},{"name":"케인","gift":"자개 상자"},{"name":"알두스","gift":"은제 안장"},{"name":"오드윈","gift":"윤기나는 향로"},{"name":"아킬레우스","gift":"영원의 눈꽃"},{"name":"로렌스","gift":"페이스 세럼"},{"name":"에드워드","gift":"자개 상자"},{"name":"빈센트","gift":"금박 전지공예"},{"name":"프리드리히","gift":"백옥 단지"},{"name":"프랭클린","gift":"돈나무"},{"name":"초운경","gift":"금박 전지공예"},{"name":"온냉향","gift":"마녀의 빗자루"},{"name":"라울","gift":"뿌연 거울"},{"name":"스즈키","gift":"은제 향로"},{"name":"마사야","gift":"마법 융단"},{"name":"르우엘","gift":"모스크바 스노글로브"},{"name":"샐비어","gift":"여름의 초상"},{"name":"하진혁","gift":"오색 빛깔 유리잔"},{"name":"이다","gift":"연인의 초콜릿"},{"name":"헬레네","gift":"금박 전지공예"},{"name":"카이사르","gift":"요리책"},{"name":"소시게네스","gift":"뿌연 거울"},{"name":"아르시노에","gift":"백단목 염주"},{"name":"허선","gift":"윤기나는 향로"},{"name":"혼다","gift":"영원의 눈꽃"},{"name":"나스티아","gift":"연인의 초콜릿"},{"name":"야즈단","gift":"마법 융단"},{"name":"레자","gift":"생명의 샘"},{"name":"아야노","gift":"드림캐쳐"},{"name":"리드","gift":"모듬과일"},{"name":"키츠","gift":"돈나무"},{"name":"배경예","gift":"자개 상자"},{"name":"소경","gift":"연인의 초콜릿"},{"name":"곽람","gift":"여름의 초상"},{"name":"라이언","gift":"다이아 코담배 케이스"},{"name":"헬렌","gift":"지팡이 모양 사탕"},{"name":"늙은백작","gift":"다빈치의 크립텍스"},{"name":"앨런","gift":"드림캐쳐"},{"name":"텐호","gift":"마법 융단"},{"name":"유가","gift":"백단목 염주"},{"name":"올리브","gift":"다빈치의 크립텍스"},{"name":"사이러스","gift":"모스크바 스노글로브"},{"name":"자카리아","gift":"백단목 염주"},{"name":"코이세암","gift":"지팡이 모양 사탕"},{"name":"연생","gift":"부활의 묘약"},{"name":"사청","gift":"드림캐쳐"},{"name":"사일리스","gift":"지팡이 모양 사탕"},{"name":"알렉시아","gift":"숙성된 위스키"},{"name":"낙구화","gift":"은제 안장"},{"name":"심교교","gift":"여름의 초상"},{"name":"베어드","gift":"여름의 초상"},{"name":"아처","gift":"부활의 묘약"},{"name":"이승찬","gift":"오색 빛깔 유리잔"},{"name":"박윤아","gift":"요리책"},{"name":"게리","gift":"마녀의 빗자루"},{"name":"이사도라","gift":"윤기나는 향로"},{"name":"미첼","gift":"윤기나는 향로"},{"name":"유카리","gift":"금박 전지공예"},{"name":"니콜라스","gift":"다빈치의 크립텍스"},{"name":"루시안","gift":"백옥 단지"},{"name":"메디치","gift":"모스크바 스노글로브"},{"name":"조프랭","gift":"마녀의 빗자루"},{"name":"미오","gift":"생명의 샘"},{"name":"클레멍","gift":"솔로몬의 열쇠"},{"name":"알킨","gift":"십자가"},{"name":"레오","gift":"모듬과일"},{"name":"타미","gift":"십자가"},{"name":"닐","gift":"솔로몬의 열쇠"},{"name":"하파엘","gift":"뿌연 거울"},{"name":"델라","gift":"여름의 초상"},{"name":"이드라","gift":"마녀의 빗자루"},{"name":"로우","gift":"백옥 단지"},{"name":"성가은","gift":"요리책"},{"name":"김선우","gift":"금박 전지공예"},{"name":"노아","gift":"마법 융단"},{"name":"테오스","gift":"십자가"},{"name":"렌","gift":"영원의 눈꽃"},{"name":"레니","gift":"돈나무"},{"name":"아폴로니아","gift":"연인의 초콜릿"},{"name":"오필리아","gift":"생명의 샘"},{"name":"크리스티안","gift":"지팡이 모양 사탕"},{"name":"조세핀","gift":"지팡이 모양 사탕"},{"name":"헤르만","gift":"윤기나는 향로"},{"name":"미카엘","gift":"연인의 초콜릿"},{"name":"미스","gift":"영원의 눈꽃"},{"name":"무스","gift":"페이스 세럼"},{"name":"로키","gift":"연인의 초콜릿"},{"name":"발키리","gift":"백옥 단지"},{"name":"오딘","gift":"오색 빛깔 유리잔"}],"gifts":[{"name":"뿌연 거울","materials":["유리","마법"]},{"name":"마법 융단","materials":["천","마법"]},{"name":"마녀의 빗자루","materials":["목재","마법"]},{"name":"십자가","materials":["원석","약품"]},{"name":"백옥 단지","materials":["원석","양념"]},{"name":"숙성된 위스키","materials":["식물","물"]},{"name":"여름의 초상","materials":["과일","식물"]},{"name":"오색 빛깔 유리잔","materials":["유리","염료"]},{"name":"부활의 묘약","materials":["약품","마법"]},{"name":"돈나무","materials":["금속","식물"]},{"name":"모스크바 스노글로브","materials":["유리","물"]},{"name":"자개 상자","materials":["목재","식물"]},{"name":"금박 전지공예","materials":["종이","금속"]},{"name":"은제 안장","materials":["금속","천"]},{"name":"영원의 눈꽃","materials":["물","마법"]},{"name":"요리책","materials":["종이","양념"]},{"name":"윤기나는 향로","materials":["유리","향신료"]},{"name":"솔로몬의 열쇠","materials":["종이","마법"]},{"name":"다빈치의 크립텍스","materials":["유리","양념"]},{"name":"모듬과일","materials":["천","과일"]},{"name":"백단목 염주","materials":["식물","향신료"]},{"name":"지팡이 모양 사탕","materials":["과일","양념"]},{"name":"은제 향로","materials":["금속","향신료"]},{"name":"생명의 샘","materials":["물","물"]},{"name":"연인의 초콜릿","materials":["양념","마법"]},{"name":"페이스 세럼","materials":["유리","약품"]},{"name":"드림캐쳐","materials":["목재","유리"]},{"name":"다이아 코담배 케이스","materials":["원석","금속"]}],"materials":["종이","원석","금속","천","목재","과일","유리","식물","양념","염료","향신료","약품","물","마법"]}</script>
+<script>
+'use strict';
+const catalog = JSON.parse(document.getElementById('catalog').textContent);
+const byId = id => document.getElementById(id);
+const numberFormat = new Intl.NumberFormat('ko-KR');
+const fmt = value => numberFormat.format(value);
+const modes = [5,10,15];
+const defaultYield = {5:2,10:4,15:6};
+const basePath = location.pathname.replace(/\/index\.html$/i,'/').replace(/\/$/,'');
+const prefix = 'tp-affinity.v1:' + basePath + ':';
+const fields = new Map();
+const values = new Map();
+const peopleViews = new Map();
+const giftViews = new Map();
+const matViews = new Map();
+const modeButtons = new Map();
+const personKey = (name,field) => 'person.' + name + '.' + field;
+let canSave = true;
+let warned = false;
+function storageWarning() {
+  canSave = false;
+  byId('saveState').textContent = '자동 저장 불가 · 현재 화면에서만 계산';
+  byId('saveState').classList.add('problem');
+}
+function readStored(key) {
+  try {
+    const value = localStorage.getItem(prefix + key);
+    if (value !== null) values.set(key,value);
+    else values.delete(key);
+  } catch { storageWarning(); }
+}
+function save(key,value) {
+  if (value === '') values.delete(key);
+  else values.set(key,value);
+  try {
+    if (value === '') localStorage.removeItem(prefix + key);
+    else localStorage.setItem(prefix + key,value);
+    if (!canSave) return;
+    byId('saveState').textContent = '이 브라우저에 저장됨';
+  } catch { storageWarning(); }
+}
+function valueOf(key, fallback=0) {
+  const raw=values.get(key);
+  if (raw == null || raw === '') return fallback;
+  const n=Number(raw);
+  return Number.isSafeInteger(n) && n>=0 ? n : fallback;
+}
+function textNode(tag,text,cls) {
+  const el=document.createElement(tag);
+  if (text !== undefined) el.textContent=text;
+  if (cls) el.className=cls;
+  return el;
+}
+function input(key,label,min=0,placeholder='0') {
+  const el=document.createElement('input');
+  el.type='number'; el.inputMode='numeric'; el.min=String(min); el.step='1';
+  el.autocomplete='off'; el.placeholder=placeholder;
+  el.dataset.key=key; el.setAttribute('aria-label',label);
+  return el;
+}
+function field(label,control,mobile=false) {
+  const el=document.createElement('label');
+  el.append(textNode('span',label,mobile?'mobLabel':''),control); return el;
+}
+function cell(tag,label,sub) {
+  const el=textNode('div',undefined,'item');
+  el.append(textNode(tag,label),textNode('small',sub)); return el;
+}
+function qty() {return textNode('output',undefined,'qty');}
+function setQty(el,n,unit='') {
+  const text=fmt(n)+unit;
+  if (el.textContent!==text) el.textContent=text;
+  el.classList.toggle('zero',n===0);
+}
+function setupInputs() {
+  for (const size of [10,5,1]) {
+    byId('boxRows').append(field(size+'회 상자',input('box.'+size,size+'회 상자 보유 개수')));
+  }
+  for (const cost of modes) {
+    const btn=textNode('button','체력 '+cost,'modebtn');
+    btn.type='button'; btn.addEventListener('click',()=>{save('mode',String(cost));refresh();});
+    byId('modes').append(btn); modeButtons.set(cost,btn);
+    byId('yields').append(field('체력 '+cost,input('yield.'+cost,'체력 '+cost+' 1회당 획득량',1,String(defaultYield[cost]))));
+  }
+  for (const [index,person] of catalog.people.entries()) {
+    const name=person.name;
+    const row=textNode('div',undefined,'person');
+    const main=textNode('div',undefined,'personMain');
+    const amount=qty();
+    const goalBtn=textNode('button','레벨업','goalbtn');
+    goalBtn.type='button'; goalBtn.setAttribute('aria-label',name+' 레벨업 목표');
+    const goals=textNode('div',undefined,'goalFields');
+    goals.id='goal-'+index; goals.hidden=true;
+    goalBtn.setAttribute('aria-controls',goals.id); goalBtn.setAttribute('aria-expanded','false');
+    goalBtn.addEventListener('click',()=>{
+      goals.hidden=!goals.hidden; goalBtn.setAttribute('aria-expanded',String(!goals.hidden));
+    });
+    const status=textNode('output');
+    goals.append(field('현재 호감도',input(personKey(name,'affinity'),name+' 현재 호감도',0,'선택')),
+      field('목표 호감도',input(personKey(name,'target'),name+' 목표 호감도',0,'선택')),status);
+    main.append(cell('b',name,person.gift),
+      field('현재 선물 횟수',input(personKey(name,'current'),name+' 현재 선물 횟수',0,'미계획'),true),
+      field('상자 추가 횟수',input(personKey(name,'extra'),name+' 상자 추가 횟수',0,'자동'),true),
+      amount,goalBtn);
+    row.append(main,goals); byId('roster').append(row);
+    peopleViews.set(name,{row,amount,goalBtn,status});
+  }
+  for (const gift of catalog.gifts) {
+    const row=textNode('div',undefined,'invRow');
+    const need=qty(), make=qty();
+    row.append(cell('b',gift.name,gift.materials.join(' · ')),need,input('gift.'+gift.name,gift.name+' 보유 선물'),make);
+    byId('giftRows').append(row); giftViews.set(gift.name,{row,need,make});
+  }
+  for (const mat of catalog.materials) {
+    const row=textNode('div',undefined,'invRow');
+    const need=qty(), trips=qty(), name=cell('b',mat,'');
+    row.append(name,need,input('mat.'+mat,mat+' 보유 재료'),trips);
+    byId('matRows').append(row); matViews.set(mat,{need,trips,used:name.lastElementChild});
+  }
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    fields.set(el.dataset.key,el); readStored(el.dataset.key); restoreField(el);
+  });
+  readStored('mode');
+}
+function restoreField(el) {
+  const raw=values.get(el.dataset.key);
+  if(el.type==='checkbox') el.checked=raw!=='0';
+  else el.value=raw??'';
+}
+function compute() {
+  const daily=values.get('day.include')==='0' ? 0 : valueOf('daily.gift');
+  const people=new Map(), gifts=new Map(), mats=new Map();
+  for (const g of catalog.gifts) gifts.set(g.name,{need:0,make:0});
+  for (const m of catalog.materials) mats.set(m,{used:0,missing:0,trips:{}});
+  let selected=0, extraTotal=0, total=0, made=0;
+  for (const {name,gift} of catalog.people) {
+    const key=f=>personKey(name,f);
+    const active=['current','extra','affinity','target'].some(f=>values.has(key(f)));
+    const base=active ? valueOf(key('current'))+daily : 0;
+    const hasCurrent=values.has(key('affinity')),hasTarget=values.has(key('target'));
+    const targetNeed=hasCurrent && hasTarget
+      ? Math.max(0,Math.ceil((valueOf(key('target'))-valueOf(key('affinity')))/90)-base) : 0;
+    const extra=valueOf(key('extra')) || targetNeed;
+    const planned=base+extra;
+    people.set(name,{active,planned,hasGoal:hasCurrent||hasTarget,partial:hasCurrent!==hasTarget,targetNeed,extra});
+    if(active) selected++;
+    gifts.get(gift).need+=planned;
+    extraTotal+=extra; total+=planned;
+  }
+  for (const {name,materials} of catalog.gifts) {
+    const gift=gifts.get(name);
+    gift.make=Math.max(0,gift.need-valueOf('gift.'+name)); made+=gift.make;
+    for (const material of materials) mats.get(material).used+=gift.make;
+  }
+  const trips=Object.fromEntries(modes.map(cost=>[cost,0]));
+  for (const [name,mat] of mats) {
+    mat.missing=Math.max(0,mat.used-valueOf('mat.'+name));
+    for(const cost of modes) {
+      const rate=valueOf('yield.'+cost,defaultYield[cost]) || defaultYield[cost];
+      mat.trips[cost]=Math.ceil(mat.missing/rate); trips[cost]+=mat.trips[cost];
+    }
+  }
+  const available=[10,5,1].reduce((sum,size)=>sum+size*valueOf('box.'+size),0);
+  const touchScore=valueOf('daily.touch')*40*catalog.people.length*2;
+  const giftScore=total*360;
+  const encounterScore=Math.min(...modes.map(cost=>trips[cost]*cost))*20;
+  return {people,gifts,mats,selected,extraTotal,total,made,trips,available,touchScore,giftScore,encounterScore};
+}
+function refresh() {
+  const res=compute();
+  const q=byId('query').value.trim().toLocaleLowerCase();
+  const selectedMode=valueOf('mode',5);
+  const mode=modes.includes(selectedMode)?selectedMode:5;
+  let visible=0, giftVisible=0;
+  for (const [name,item] of res.people) {
+    const view=peopleViews.get(name);
+    view.row.hidden=!name.toLocaleLowerCase().includes(q)||(byId('onlyActive').checked&&!item.active);
+    if(!view.row.hidden) visible++;
+    setQty(view.amount,item.planned,'개');
+    view.goalBtn.textContent=item.hasGoal?'목표 입력됨':'레벨업';
+    view.status.textContent=item.partial?'현재·목표 호감도를 모두 입력하세요.':
+      item.hasGoal?'목표까지 추가 '+fmt(item.targetNeed)+'회 · 계획 '+fmt(item.extra)+'회':
+      '두 값을 입력하면 목표까지 필요한 추가 횟수를 계산해요. 상자 추가 횟수에 양수를 입력하면 그 값을 우선해요.';
+  }
+  for (const [name,gift] of res.gifts) {
+    const view=giftViews.get(name); setQty(view.need,gift.need);setQty(view.make,gift.make);
+    view.row.hidden=byId('onlyMake').checked && gift.make===0;
+    if(!view.row.hidden) giftVisible++;
+  }
+  for (const [name,mat] of res.mats) {
+    const view=matViews.get(name); view.used.textContent='제작 소요 '+fmt(mat.used);
+    setQty(view.need,mat.missing);setQty(view.trips,mat.trips[mode],'회');
+  }
+  modeButtons.forEach((btn,cost)=>btn.setAttribute('aria-pressed',String(cost===mode)));
+  byId('methodStats').textContent=modes.map(c=>'체력 '+c+' · '+fmt(res.trips[c])+'회 / '+fmt(res.trips[c]*c)+' 체력').join('　');
+  byId('empty').hidden=visible>0; byId('giftEmpty').hidden=giftVisible>0;
+  byId('activeCount').textContent='계획 '+fmt(res.selected)+' / '+catalog.people.length+'명';
+  byId('modeTitle').textContent='마주침 · 체력 '+mode;
+  byId('encTotal').textContent=fmt(res.trips[mode])+'회';
+  byId('energy').textContent=fmt(res.trips[mode]*mode);
+  byId('makeTotal').textContent=fmt(res.made)+'개';
+  const shortage=Math.max(0,res.extraTotal-res.available);
+  byId('boxStatus').textContent=shortage?fmt(shortage)+'회 부족':'사용 예정 '+fmt(res.extraTotal)+'회';
+  byId('boxStatus').classList.toggle('warn',shortage>0);
+  byId('boxInfo').textContent='보유 '+fmt(res.available)+'회 · 계획 '+fmt(res.extraTotal)+'회 · '+
+    (shortage?'499 상품 '+fmt(Math.ceil(shortage/75))+'회 필요 (회당 75회분)':'잔여 '+fmt(res.available-res.extraTotal)+'회');
+  byId('score').textContent=fmt(res.touchScore+res.giftScore+res.encounterScore)+'점';
+  byId('scores').textContent='교류 '+fmt(res.touchScore)+'점 · 선물 '+fmt(res.giftScore)+'점 · 마주침 '+fmt(res.encounterScore)+'점';
+  byId('scoreRule').textContent='원본 기준 · 교류는 전체 '+catalog.people.length+'명 × 2일 × 회당 40점, 선물은 개당 360점, 마주침은 세 방식 중 최소 소모 체력 × 20점이에요.';
+  byId('craftCost').textContent='예상 제작 비용 '+fmt(res.made*200)+' (선물 1개당 200)';
+}
+setupInputs();
+document.addEventListener('input',event=>{
+  const el=event.target, key=el.dataset.key;
+  if(key){
+    if(el.type==='number'){
+      if(!el.validity.valid || (el.value!==''&&!Number.isSafeInteger(el.valueAsNumber))){
+        warned=true;
+        byId('saveState').textContent='입력 확인 · '+(el.min==='1'?'1 이상':'0 이상')+'의 정수를 입력하세요';
+        byId('saveState').classList.add('problem');return;
+      }
+    }
+    if(warned){
+      warned=false;
+      if(canSave) byId('saveState').classList.remove('problem');
+      else storageWarning();
+    }
+    save(key,el.type==='checkbox'?(el.checked?'1':'0'):el.value);
+  }
+  if(key || ['query','onlyActive','onlyMake'].includes(el.id)) refresh();
+});
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-tab]').forEach(b=>{
+    const active=b===btn; b.setAttribute('aria-pressed',String(active)); byId(b.dataset.tab).hidden=!active;
+  });
+}));
+window.addEventListener('storage',event=>{
+  if(event.key!==null && !event.key.startsWith(prefix)) return;
+  const keys=event.key===null?[...fields.keys(),'mode']:[event.key.slice(prefix.length)];
+  for(const key of keys){readStored(key);if(fields.has(key))restoreField(fields.get(key));}
+  refresh();
+});
+refresh();
+
+</script></body></html>
