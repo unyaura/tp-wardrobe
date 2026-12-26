@@ -2,34 +2,120 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123e39">
+<meta name="theme-color" content="#f5dce8">
 <title>전질 호감도 계산기</title>
 <style>
-:root{--ink:#173e38;--muted:#536c65;--teal:#17665a;--edge:#cddbd3;--wash:#eef5f0;--accent:#bfe2bc;--paper:#fff;--warn:#994124;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
-.wrap{width:min(1040px,calc(100% - 48px));margin:auto}.mast{background:#123e39;color:#fff}.mast .wrap{padding:32px 0 28px}.mastline,.secHead,.filter,.inline,.statline,.subnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.6rem);letter-spacing:-.06em;font-weight:750}.persist{font-size:.84rem;color:#d8eee6}.persist.problem{color:#ffcc9f}
-.overview{display:grid;grid-template-columns:1.08fr 1fr 1fr;gap:12px;margin:24px 0 13px}.metric{background:white;border:1px solid var(--edge);border-radius:15px;padding:16px 19px}.metric.primary{background:#d9edda;border-color:#b0d5b5}
+:root{--ink:#462c42;--muted:#70576b;--rose:#85436a;--edge:#e4cfdb;--wash:#f6edf4;--accent:#edc991;--paper:#fff;--warn:#963751;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#fcf7f8;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+.wrap{width:min(1040px,calc(100% - 48px));margin:auto}.mast{background:#f5dce8;color:#fff}.mast .wrap{padding:32px 0 28px}.mastline,.secHead,.filter,.inline,.statline,.subnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.6rem);letter-spacing:-.06em;font-weight:750}.persist{font-size:.84rem;color:#62445d}.persist.problem{color:#84223d}
+.overview{display:grid;grid-template-columns:1.08fr 1fr 1fr;gap:12px;margin:24px 0 13px}.metric{background:white;border:1px solid var(--edge);border-radius:15px;padding:16px 19px}.metric.primary{background:#f9dce8;border-color:#deb3c5}
 .metric span,.small,.detailnote,summary,.unit{font-size:.88rem}.metric span,.detailnote,.small,.unit{color:var(--muted)}.metric output{display:block;font-size:clamp(1.45rem,3.2vw,2.15rem);font-weight:730;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 .tabs{display:flex;gap:3px;margin:18px 0 16px;padding:4px;border-bottom:1px solid var(--edge)}button,input{font:inherit;color:inherit}.tab,.filterbtn,.goalbtn,.modebtn{cursor:pointer}.tab{padding:10px 17px;border:0;border-radius:8px;background:transparent;font-weight:680;color:var(--muted)}.tab[aria-pressed=true]{background:var(--ink);color:#fff}.panel{background:var(--paper);border:1px solid var(--edge);border-radius:16px;margin:12px 0 18px;padding:23px}
 h2{font-size:1.24rem;letter-spacing:-.035em}h3{font-size:1rem}.detailnote{margin:5px 0 12px;line-height:1.6}
-input[type=number],input[type=search]{min-width:0;max-width:100%;border:1px solid #aabfb3;background:#fcfefb;border-radius:7px;padding:7px 9px;line-height:1.4}
-input[type=number]{width:100%;font-variant-numeric:tabular-nums;text-align:right;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}input::placeholder{color:#718277}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #609c93;outline-offset:2px}input:invalid{border-color:#ba4c36}
+input[type=number],input[type=search]{min-width:0;max-width:100%;border:1px solid #b496a7;background:#fffafb;border-radius:7px;padding:7px 9px;line-height:1.4}
+input[type=number]{width:100%;font-variant-numeric:tabular-nums;text-align:right;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}input::placeholder{color:#79616f}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #91567b;outline-offset:2px}input:invalid{border-color:#ab3453}
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.fields label,.goalFields label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:610}
-.check{display:flex;align-items:center;gap:7px;font-size:.92rem}.check input{width:17px;height:17px;accent-color:var(--teal)}.option{align-self:end;padding:6px 0}
-details>summary{cursor:pointer;font-weight:650;color:var(--teal);padding:7px 0}.calcDetails{border-top:1px solid var(--edge);margin-top:14px;padding-top:6px}.stats{display:flex;flex-wrap:wrap;gap:5px 22px;font-size:.91rem;margin:7px 0}.stats output{font-weight:700}.boxRows{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.boxRows label{display:flex;gap:6px;align-items:center;font-size:.9rem}.boxRows input{width:72px}
+.check{display:flex;align-items:center;gap:7px;font-size:.92rem}.check input{width:17px;height:17px;accent-color:var(--rose)}.option{align-self:end;padding:6px 0}
+details>summary{cursor:pointer;font-weight:650;color:var(--rose);padding:7px 0}.calcDetails{border-top:1px solid var(--edge);margin-top:14px;padding-top:6px}.stats{display:flex;flex-wrap:wrap;gap:5px 22px;font-size:.91rem;margin:7px 0}.stats output{font-weight:700}.boxRows{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.boxRows label{display:flex;gap:6px;align-items:center;font-size:.9rem}.boxRows input{width:72px}
 .filter{margin:12px 0}.filter input[type=search]{width:min(280px,100%)}.small{font-variant-numeric:tabular-nums}
 .tableHead,.personMain{display:grid;grid-template-columns:minmax(150px,2fr) minmax(80px,1fr) minmax(80px,1fr) minmax(65px,.75fr) 66px;gap:14px;align-items:center}
-.tableHead,.invHead{padding:9px 8px;border-radius:5px;background:var(--wash);color:var(--muted);font-size:.86rem}.person,.invRow{border-bottom:1px solid #e0e7df}.person{padding:9px 8px}.personMain b,.item b{font-size:1rem}.item small,.personMain small{display:block;color:var(--muted);font-size:.8rem}
-.personMain label,.invRow label{min-width:0}.mobLabel{display:none}.qty{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}.qty.zero{color:#65796f;font-weight:500}
-.goalbtn{background:transparent;color:var(--teal);padding:4px;border:0;border-bottom:1px solid #ccddd1;border-radius:0;font-size:.85rem}.goalFields{padding:10px 12px;background:#f1f6f1;border-radius:8px;margin-top:8px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}.goalFields label{max-width:135px}.goalFields output{font-size:.85rem;color:var(--muted)}
+.tableHead,.invHead{padding:9px 8px;border-radius:5px;background:var(--wash);color:var(--muted);font-size:.86rem}.person,.invRow{border-bottom:1px solid #eee0e7}.person{padding:9px 8px}.personMain b,.item b{font-size:1rem}.item small,.personMain small{display:block;color:var(--muted);font-size:.8rem}
+.personMain label,.invRow label{min-width:0}.mobLabel{display:none}.qty{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}.qty.zero{color:#755e70;font-weight:500}
+.goalbtn{background:transparent;color:var(--rose);padding:4px;border:0;border-bottom:1px solid #dec6d3;border-radius:0;font-size:.85rem}.goalFields{padding:10px 12px;background:#f8eff7;border-radius:8px;margin-top:8px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}.goalFields label{max-width:135px}.goalFields output{font-size:.85rem;color:var(--muted)}
 .invHead,.invRow{display:grid;grid-template-columns:minmax(130px,2.2fr) 1fr 1fr 1fr;gap:12px;align-items:center}.invRow{padding:10px 8px}.right{text-align:right}.seg{display:flex;gap:5px;flex-wrap:wrap}.modebtn{background:#fff;border:1px solid var(--edge);border-radius:8px;padding:6px 12px;font-size:.9rem}.modebtn[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.hint{margin-top:8px;font-size:.82rem;color:var(--muted)}.foot{padding:3px 0 30px;font-size:.87rem;color:var(--muted)}.warn{color:var(--warn);font-weight:650}
 [hidden]{display:none!important}
 @media(max-width:650px){.wrap{width:calc(100% - 24px)}.mast .wrap{padding:23px 0 20px}.mastline{gap:4px}.persist{font-size:.76rem}.overview{gap:6px;margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:10px 8px;border-radius:10px}.metric span{font-size:.76rem}.metric output{font-size:1.24rem;overflow-wrap:anywhere}.panel{padding:14px 11px;border-radius:12px}.tabs{padding:3px 0;gap:3px;margin-top:13px}.tab{flex:1;padding:9px 3px;font-size:.94rem}.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{grid-column:1/-1}.tableHead{display:none}.person{padding:12px 0}.personMain{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr);gap:5px 9px}.personMain>.item{grid-column:1/3;grid-row:1}.personMain>.goalbtn{grid-column:3;grid-row:1;justify-self:end}.personMain>.qty{align-self:end;padding-bottom:7px}.mobLabel{display:block;font-size:.75rem;color:var(--muted);line-height:1.5}.personMain small{display:inline;margin-left:7px}.invHead,.invRow{grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(0,.85fr) minmax(0,.72fr);gap:5px}.invRow,.invHead{padding-left:2px;padding-right:2px}.invHead{font-size:.75rem}.invRow .item small{font-size:.73rem}.filter{gap:6px}.filter input[type=search]{width:54%}.boxRows{gap:8px}.boxRows input{width:58px}.goalFields{padding:8px}.goalFields label{width:calc(50% - 8px)}input[type=number]{padding:6px}.check{font-size:.86rem}}
+/* A coronet and fine gold rules frame the heading; working controls stay quiet. */
+.mast {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 3px solid #c89c58;
+  border-bottom: 1px solid #d7b98c;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 84% 0%, #eae0f4 0%, transparent 53%),
+    linear-gradient(110deg, #fff2eb 0%, #f9dfeb 58%, #f1e8f6 100%);
+}
+.mast::before, .mast::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.mast::before {
+  inset: 0;
+  opacity: .52;
+  background:
+    radial-gradient(circle at 1px 1px, #c09e76 1px, transparent 1.4px) right 16px top 8px / 30px 30px,
+    radial-gradient(circle at 1px 1px, white 1px, transparent 1.75px) right 4px top 19px / 30px 30px;
+  mask-image: linear-gradient(90deg,transparent 25%,#000);
+}
+.mast::after {
+  width: 260px;
+  height: 260px;
+  right: 9%;
+  top: -222px;
+  border: 1px solid #d1b487;
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px #ffffff42, 0 0 0 9px #d1b4876b;
+}
+.mast h1 {
+  display: flex;
+  align-items: center;
+  gap: .42em;
+  font-family: "AppleMyungjo","Batang","Noto Serif CJK KR",Georgia,serif;
+  color: #572743;
+  font-weight: 700;
+}
+.coronet {
+  display: inline-block;
+  position: relative;
+  width: .94em;
+  height: .8em;
+  flex: none;
+}
+.coronet::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 .13em;
+  background: linear-gradient(115deg,#9a642c,#c09042 48%,#98602d);
+  clip-path: polygon(0 17%,27% 48%,49% 0,72% 48%,100% 17%,86% 100%,14% 100%);
+}
+.coronet::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 0;
+  height: .075em;
+  border-radius: 4px;
+  background: #9c6733;
+}
+.persist {color: #62445d;}
+.persist.problem {color: #84223d;}
+.metric, .panel {box-shadow: 0 4px 16px #542b4c09;}
+.metric.primary {background: linear-gradient(120deg,#f9dce8,#ffedf1); border-color: #deb3c5;}
+.metric:nth-child(2) {background: #f3eef9; border-color: #d8c8e6;}
+.metric:nth-child(3) {background: #fff6e9; border-color: #e9d4af;}
+.metric.primary output {color: #832f57;}
+.metric:nth-child(2) output {color: #604675;}
+.metric:nth-child(3) output {color: #765023;}
+.tabs {border-bottom-color: #d9bf9b;}
+.tab[aria-pressed=true], .modebtn[aria-pressed=true] {background: #883f65; color: #fff; border-color: #883f65;}
+.tab:not([aria-pressed=true]):hover, .modebtn:not([aria-pressed=true]):hover {background: #f5e8f0;}
+h2 {color: #66334f;}
+input[type=number]:focus, input[type=search]:focus {background: #fff; border-color: #995579;}
+.person:focus-within, .invRow:focus-within {background: #fdf4f8;}
+@media (max-width: 650px) {
+  .mastline {column-gap: 12px; row-gap: 6px;}
+  .mast::after {right: -80px;}
+}
 </style>
 </head>
 <body>
-<header class="mast"><div class="wrap mastline"><h1>전질 호감도 계산기</h1><span id="saveState" class="persist" role="status">이 브라우저에 자동 저장</span></div></header>
+<header class="mast"><div class="wrap mastline"><h1><span class="coronet" aria-hidden="true"></span>전질 호감도 계산기</h1><span id="saveState" class="persist" role="status">이 브라우저에 자동 저장</span></div></header>
 <main class="wrap">
 <section aria-label="계산 요약" class="overview">
 <div class="metric primary"><span id="modeTitle">마주침 · 체력 5</span><output id="encTotal">0회</output></div>
